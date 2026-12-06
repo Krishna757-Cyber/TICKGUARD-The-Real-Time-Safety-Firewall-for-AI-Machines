@@ -1,0 +1,20 @@
+{
+  "name": "tickguard",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "bridge",
+    "dashboard"
+  ],
+  "scripts": {
+    "build": "npm --workspace=packages/protocol run build && npm --workspace=bridge run build && npm --workspace=dashboard run build",
+    "typecheck": "npm --workspace=packages/protocol run build && npm --workspace=packages/protocol run typecheck && npm --workspace=bridge run typecheck && npm --workspace=dashboard run typecheck",
+    "dev:bridge": "npm --workspace=packages/protocol run build && npm --workspace=bridge run dev",
+    "dev:dashboard": "npm --workspace=packages/protocol run build && npm --workspace=dashboard run dev",
+    "dev:hostsim": "bash scripts/hostsim.sh",
+    "test": "npm --workspace=packages/protocol run build && npm test --workspaces --if-present"
+  }
+}

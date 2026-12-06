@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm --workspace=packages/protocol run build && npm --workspace=dashboard run build",
+  "outputDirectory": "dashboard/dist",
+  "rewrites": [
+    {
+      "source": "/((?!api/|ws$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
