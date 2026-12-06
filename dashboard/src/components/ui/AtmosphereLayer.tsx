@@ -75,35 +75,146 @@ export function EarthHorizonBackdrop() {
 
 export function TelemetrySphereGraphic() {
   return (
-    <svg viewBox="0 0 180 100" className="h-16 w-full opacity-95" aria-hidden="true">
+    <svg
+      viewBox="0 0 200 175"
+      className="pointer-events-none h-[156px] w-full select-none"
+      aria-hidden="true"
+    >
       <defs>
-        <radialGradient id="tgMeshGlow" cx="50%" cy="50%" r="48%">
-          <stop offset="0%" stopColor="rgba(0, 217, 255, 0.44)" />
-          <stop offset="65%" stopColor="rgba(0, 140, 255, 0.14)" />
-          <stop offset="100%" stopColor="rgba(3, 8, 20, 0)" />
+        <radialGradient id="qnxGlobeHalo" cx="50%" cy="42%" r="48%">
+          <stop offset="0%" stopColor="rgba(0, 175, 255, 0.34)" />
+          <stop offset="55%" stopColor="rgba(0, 110, 235, 0.16)" />
+          <stop offset="100%" stopColor="rgba(2, 8, 22, 0)" />
         </radialGradient>
+        <radialGradient id="qnxSphereBody" cx="38%" cy="30%" r="65%">
+          <stop offset="0%" stopColor="#0D2B52" stopOpacity="0.9" />
+          <stop offset="52%" stopColor="#041024" stopOpacity="0.96" />
+          <stop offset="100%" stopColor="#020712" stopOpacity="1" />
+        </radialGradient>
+        <linearGradient id="qnxWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#008CFF" stopOpacity="0.22" />
+          <stop offset="35%" stopColor="#00D9FF" stopOpacity="0.88" />
+          <stop offset="70%" stopColor="#42E8FF" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#008CFF" stopOpacity="0.22" />
+        </linearGradient>
+        <pattern id="qnxContinentDots" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+          <circle cx="1.4" cy="1.4" r="0.95" fill="#7BE3FF" opacity="0.92" />
+        </pattern>
+        <clipPath id="qnxGlobeClip">
+          <circle cx="104" cy="64" r="46" />
+        </clipPath>
       </defs>
-      <circle cx="90" cy="48" r="40" fill="url(#tgMeshGlow)" />
-      <circle cx="90" cy="48" r="32" fill="none" stroke="rgba(0, 217, 255, 0.45)" strokeWidth="1.2" />
-      <ellipse cx="90" cy="48" rx="32" ry="12" fill="none" stroke="rgba(0, 217, 255, 0.3)" strokeWidth="1" />
-      <ellipse cx="90" cy="48" rx="14" ry="32" fill="none" stroke="rgba(0, 140, 255, 0.34)" strokeWidth="1" />
-      <ellipse cx="90" cy="48" rx="26" ry="26" fill="none" stroke="rgba(0, 217, 255, 0.18)" strokeWidth="0.9" strokeDasharray="2 3" />
-      <ellipse
-        cx="90"
-        cy="48"
-        rx="44"
-        ry="15"
-        transform="rotate(-16 90 48)"
-        fill="none"
-        stroke="rgba(0, 245, 160, 0.44)"
-        strokeWidth="1.1"
-        strokeDasharray="3 5"
+
+      {/* Ambient cyan globe halo */}
+      <circle cx="104" cy="64" r="64" fill="url(#qnxGlobeHalo)" />
+
+      {/* Outer radiating telemetry spokes around globe rim */}
+      {Array.from({ length: 28 }, (_, i) => {
+        const a = (i / 28) * Math.PI * 2;
+        const r0 = 49;
+        const r1 = i % 2 === 0 ? 59 : 55;
+        return (
+          <line
+            key={i}
+            x1={104 + Math.cos(a) * r0}
+            y1={64 + Math.sin(a) * r0}
+            x2={104 + Math.cos(a) * r1}
+            y2={64 + Math.sin(a) * r1}
+            stroke="rgba(0, 217, 255, 0.28)"
+            strokeWidth="0.9"
+            strokeDasharray="1.4 2.2"
+          />
+        );
+      })}
+
+      {/* Ocean sphere + longitude/latitude wireframe grid */}
+      <circle
+        cx="104"
+        cy="64"
+        r="46"
+        fill="url(#qnxSphereBody)"
+        stroke="rgba(56, 200, 255, 0.48)"
+        strokeWidth="1"
       />
-      <circle cx="65" cy="39" r="2.4" fill="#00F5A0" />
-      <circle cx="117" cy="54" r="2.4" fill="#00D9FF" />
-      <circle cx="88" cy="22" r="2.1" fill="#A78BFA" />
-      <path d="M8 85 Q 90 66 172 85" fill="none" stroke="rgba(0, 217, 255, 0.48)" strokeWidth="1.4" />
-      <path d="M18 92 Q 90 76 162 92" fill="none" stroke="rgba(0, 140, 255, 0.25)" strokeWidth="1" />
+      <g clipPath="url(#qnxGlobeClip)">
+        <ellipse cx="104" cy="64" rx="46" ry="16" fill="none" stroke="rgba(0, 217, 255, 0.18)" strokeWidth="0.7" />
+        <ellipse cx="104" cy="46" rx="41" ry="11" fill="none" stroke="rgba(0, 217, 255, 0.14)" strokeWidth="0.7" />
+        <ellipse cx="104" cy="82" rx="41" ry="11" fill="none" stroke="rgba(0, 217, 255, 0.14)" strokeWidth="0.7" />
+        <ellipse cx="104" cy="64" rx="22" ry="46" fill="none" stroke="rgba(0, 217, 255, 0.18)" strokeWidth="0.7" />
+        <ellipse cx="104" cy="64" rx="35" ry="46" fill="none" stroke="rgba(0, 217, 255, 0.12)" strokeWidth="0.7" />
+
+        {/* Dotted holographic North & South America landmasses */}
+        <path
+          d="M66 31 L84 22 L106 23 L112 31 L104 41 L98 52 L92 59 L86 58 L79 49 L69 44 Z"
+          fill="rgba(56, 189, 248, 0.22)"
+        />
+        <path
+          d="M66 31 L84 22 L106 23 L112 31 L104 41 L98 52 L92 59 L86 58 L79 49 L69 44 Z"
+          fill="url(#qnxContinentDots)"
+        />
+        <path
+          d="M96 63 L113 62 L125 71 L122 86 L112 103 L103 107 L99 91 L94 74 Z"
+          fill="rgba(56, 189, 248, 0.22)"
+        />
+        <path
+          d="M96 63 L113 62 L125 71 L122 86 L112 103 L103 107 L99 91 L94 74 Z"
+          fill="url(#qnxContinentDots)"
+        />
+        {/* Eastern limb continent shimmer */}
+        <path
+          d="M134 40 L147 46 L149 62 L139 68 L131 54 Z"
+          fill="url(#qnxContinentDots)"
+          opacity="0.58"
+        />
+
+        {/* Crisp atmospheric horizon arc */}
+        <circle
+          cx="104"
+          cy="64"
+          r="45.2"
+          fill="none"
+          stroke="rgba(125, 232, 255, 0.42)"
+          strokeWidth="1.2"
+        />
+      </g>
+
+      {/* Bottom flowing cyan cyber-mesh ribbon */}
+      <g opacity="0.92">
+        <path
+          d="M-8 148 C 36 128, 72 168, 118 158 C 154 150, 174 132, 210 144"
+          fill="none"
+          stroke="url(#qnxWaveGrad)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-8 153 C 42 135, 76 172, 122 155 C 156 143, 178 135, 210 149"
+          fill="none"
+          stroke="url(#qnxWaveGrad)"
+          strokeWidth="1.15"
+          opacity="0.72"
+        />
+        <path
+          d="M-8 158 C 48 143, 82 174, 127 152 C 160 137, 182 140, 210 155"
+          fill="none"
+          stroke="url(#qnxWaveGrad)"
+          strokeWidth="0.95"
+          opacity="0.52"
+        />
+        <path
+          d="M-8 163 C 54 150, 88 175, 132 149 C 164 132, 186 146, 210 161"
+          fill="none"
+          stroke="url(#qnxWaveGrad)"
+          strokeWidth="0.8"
+          opacity="0.34"
+        />
+        <path
+          d="M-8 168 C 60 158, 94 174, 138 146 C 168 128, 190 152, 210 166"
+          fill="none"
+          stroke="url(#qnxWaveGrad)"
+          strokeWidth="0.7"
+          opacity="0.22"
+        />
+      </g>
     </svg>
   );
 }

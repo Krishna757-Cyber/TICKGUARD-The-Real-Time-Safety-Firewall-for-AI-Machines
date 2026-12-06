@@ -198,13 +198,17 @@ export function Shell({ disableWsConnect = false }: { disableWsConnect?: boolean
                 </div>
               </div>
 
-              <div className="glass-card-inset overflow-hidden p-2 text-center">
+              <div className="relative overflow-hidden rounded-xl border border-qnx/30 bg-gradient-to-b from-[#07142B]/95 via-[#040B1A]/95 to-[#061830]/95 shadow-[0_0_24px_-8px_rgba(0,217,255,0.4),inset_0_1px_0_rgba(125,232,255,0.28)]">
                 <TelemetrySphereGraphic />
-                <div className="font-display text-xs font-semibold tracking-tight text-ink-primary">
-                  Deterministic Safety Kernel
-                </div>
-                <div className="mt-0.5 font-mono text-[10px] text-ink-secondary">
-                  Zero-Trust Leases · QNX SDP 8.0
+                <div className="relative z-10 -mt-[70px] px-3 pb-3.5 text-left">
+                  <div className="font-display text-[22px] font-bold leading-none tracking-tight text-ok drop-shadow-[0_0_12px_rgba(0,245,160,0.45)]">
+                    275M+
+                  </div>
+                  <div className="mt-1 text-[11px] font-medium leading-tight text-ink-primary/95">
+                    Vehicles Powered
+                    <br />
+                    by QNX
+                  </div>
                 </div>
               </div>
             </div>
